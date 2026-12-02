@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, ImageUp, Loader2, Plus, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import { cn } from "@/lib/utils";
 import type { ContactItem, ProfileData } from "./types";
 
 const inputClass =
@@ -295,7 +296,7 @@ export function ProfilePanel() {
                     type="text"
                     placeholder="类型（如：邮箱）"
                     aria-label={`联系方式 ${idx + 1} 类型`}
-                    className={`${inputClass} w-32 shrink-0`}
+                    className={cn(inputClass, "w-24 shrink-0 sm:w-28")}
                     value={c.label}
                     onChange={(e) =>
                       setContacts((prev) => prev.map((x, i) => (i === idx ? { ...x, label: e.target.value } : x)))
@@ -305,7 +306,7 @@ export function ProfilePanel() {
                     type="text"
                     placeholder="内容（如：hi@example.com）"
                     aria-label={`联系方式 ${idx + 1} 内容`}
-                    className={`${inputClass} flex-1`}
+                    className={cn(inputClass, "min-w-0 flex-1")}
                     value={c.value}
                     onChange={(e) =>
                       setContacts((prev) => prev.map((x, i) => (i === idx ? { ...x, value: e.target.value } : x)))
