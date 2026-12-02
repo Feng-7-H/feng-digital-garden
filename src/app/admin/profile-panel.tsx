@@ -79,6 +79,26 @@ export function ProfilePanel() {
 
   async function handleSave() {
     if (saving) return;
+
+    const filledContacts = contacts
+      .map((contact, index) => ({ ...contact, index }))
+      .filter(({ label, value }) => label.trim() || value.trim());
+    const incompleteContact = filledContacts.find(
+      ({ label, value }) => !label.trim() || !value.trim()
+    );
+    if (incompleteContact) {
+      toast.error(
+        `请补全第 ${incompleteContact.index + 1} 条联系方式的类型和内容`
+      );
+      return;
+    }
+
+    const normalizedContacts = filledContacts.map(({ label, value, icon }) => ({
+      label: label.trim(),
+      value: value.trim(),
+      icon,
+    }));
+
     setSaving(true);
     try {
       await api.put("/api/profile", {
@@ -87,9 +107,7 @@ export function ProfilePanel() {
         bio,
         avatar_url: avatarUrl,
         skills,
-        contact: contacts
-          .map((c) => ({ label: c.label.trim(), value: c.value.trim(), icon: c.icon }))
-          .filter((c) => c.value),
+        contact: normalizedContacts,
       });
       toast.success("已保存，前台「关于我」页即时生效");
       await load();
